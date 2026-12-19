@@ -52,9 +52,6 @@ SUBSYSTEM_DEF(overmap)
 	var/last_encounter_spawn_error
 	/// Soft-cleared content Zs available for reuse by lazy dynamic encounters.
 	var/list/reusable_content_zs = list()
-	/// Site Zs that were deliberately left without seeded landing zones, because every ruin on
-	/// them brings its own. Tracked so callers can tell "suppressed" from "seeding went wrong".
-	var/list/unseeded_site_zs = list()
 	/// Helm → affiliation queued because the ship is not bound yet (ruin
 	/// hulls load in SSshuttle before SSovermap.bind_existing_shuttles).
 	var/list/pending_helm_affiliations = list()
@@ -312,6 +309,7 @@ SUBSYSTEM_DEF(overmap)
 /datum/controller/subsystem/overmap/proc/create_map()
 	place_station()
 	place_mining()
+	place_centcom()
 	if(SSmapping.current_map.overmap_space_ruins)
 		seed_space_sites()
 	spawn_encounters()
@@ -397,6 +395,39 @@ SUBSYSTEM_DEF(overmap)
 		return
 	new mining_path(picked, null, mining_zs.Copy())
 
+/// Locate the interlink Z-level set and drop a `/level/centcom` near the star.
+/// Prefers a tile in the chebyshev-`OVERMAP_STAR_BUFFER` ring around the
+/// star (just outside the star sprite's footprint), falling back to any
+/// random non-edge tile if every ring slot is taken. Basically the same as
+/// the station
+/datum/controller/subsystem/overmap/proc/place_centcom()
+	var/list/centcom_zs = SSmapping.levels_by_trait(ZTRAIT_CENTCOM)
+	if(!length(centcom_zs))
+		WARNING("No ZTRAIT_CENTCOM levels found - skipping CentCom overmap POI.")
+		return
+	var/star_x = round(size / 2)
+	var/star_y = round(size / 2)
+	var/list/candidates = list()
+	for(var/dx in -OVERMAP_STAR_BUFFER to OVERMAP_STAR_BUFFER)
+		for(var/dy in -OVERMAP_STAR_BUFFER to OVERMAP_STAR_BUFFER)
+			if(max(abs(dx), abs(dy)) != OVERMAP_STAR_BUFFER)
+				continue
+			var/turf/maybe = locate(star_x + dx, star_y + dy, overmap_z)
+			if(!istype(maybe, /turf/open/overmap) || istype(maybe, /turf/open/overmap/edge))
+				continue
+			if(locate(/obj/structure/overmap) in maybe)
+				continue
+			candidates += maybe
+	var/turf/picked
+	if(length(candidates))
+		picked = pick(candidates)
+	if(!picked)
+		picked = get_unused_overmap_square()
+	if(!picked)
+		WARNING("create_map(): could not find an unused tile for the centcom POI.")
+		return
+	new /obj/structure/overmap/level/centcom(picked, null, centcom_zs.Copy())
+
 /// Walk every mobile docking port that already exists at SSovermap init time
 /// and bind a `/ship/simulated` to each one. Arrivals shuttle is skipped -
 /// it's a one-shot transit visualizer, not a player-pilotable craft.
@@ -463,10 +494,10 @@ SUBSYSTEM_DEF(overmap)
 			if(main)
 				ship.home_level_id = MAIN_OVERMAP_OBJECT_ID
 			ship.prepare_for_flight()
-	else if(is_centcom_level(port.z))
+//	else if(is_centcom_level(port.z))
 		// CentCom is intentionally off-grid. Icon lives in nullspace until
 		// the shuttle returns to a known POI.
-		ship = new ship_path(null, port.shuttle_id, port)
+//		ship = new ship_path(null, port.shuttle_id, port)
 	else
 		// Ruin, away, and other off-grid shuttles are expected here.
 		return
@@ -619,23 +650,21 @@ SUBSYSTEM_DEF(overmap)
 			return FALSE
 	return TRUE
 
-/// Closed turfs (walls, mineral, etc.) are the only ground we refuse. Hangar
-/// decks, station iron, plating, lava, and space all pass; dense anchored
-/// obstacles are a separate check in dock_footprint_is_clear(). Shared with
-/// the astrogation docker so helm LZ dock and camera designation agree.
-/datum/controller/subsystem/overmap/proc/dock_landing_turf_type_blocked(turf_type)
-	if(!turf_type)
-		return TRUE
-	var/static/list/blocked_turfs = typecacheof(list(/turf/closed))
-	return is_type_in_typecache(turf_type, blocked_turfs)
-
-/// Whether a stationary dock's footprint is safe to land on. Blacklists closed
-/// turfs and dense anchored obstacles (doors and docking ports excepted).
+/// Whether a stationary dock's footprint is safe to land on — open space / plating
+/// / lava / openspace / misc only, matching the nav console whitelist. Rejects
+/// ruin floors, walls, indestructible turfs, and dense anchored obstacles.
 /datum/controller/subsystem/overmap/proc/dock_footprint_is_clear(obj/docking_port/stationary/port)
 	if(!port)
 		return FALSE
+	var/static/list/allowed_turfs = typecacheof(list(
+		/turf/open/space,
+		/turf/open/floor/plating,
+		/turf/open/lava,
+		/turf/open/openspace,
+		/turf/open/misc,
+	))
 	for(var/turf/T in port.return_turfs())
-		if(dock_landing_turf_type_blocked(T.type))
+		if(!is_type_in_typecache(T.type, allowed_turfs))
 			return FALSE
 		for(var/obj/obstacle in T)
 			if(!obstacle.density || !obstacle.anchored)
@@ -648,7 +677,7 @@ SUBSYSTEM_DEF(overmap)
 	return TRUE
 
 /// Try to place a stationary encounter dock at `dir`, centered in a rectangle
-/// inside `reserve` (same placement math as helm landing-zone ports).
+/// inside `reserve` (`overmap_centered_dock_turf()`, as landing-zone ports use).
 /datum/controller/subsystem/overmap/proc/try_place_encounter_dock(
 	datum/turf_reservation/reserve,
 	turf/zone_origin,
@@ -660,21 +689,7 @@ SUBSYSTEM_DEF(overmap)
 )
 	if(!reserve || !zone_origin || !shuttle || !shuttle_id || !dir)
 		return null
-	var/list/bounds = shuttle.return_coords()
-	var/bbox_x1 = min(bounds[1], bounds[3])
-	var/bbox_y1 = min(bounds[2], bounds[4])
-	var/ship_w = max(bounds[1], bounds[3]) - bbox_x1 + 1
-	var/ship_h = max(bounds[2], bounds[4]) - bbox_y1 + 1
-	if(ship_w > zone_width || ship_h > zone_height)
-		return null
-	var/port_off_x = shuttle.x - bbox_x1
-	var/port_off_y = shuttle.y - bbox_y1
-	var/dest_x = zone_origin.x + round((zone_width - ship_w) / 2) + port_off_x
-	var/dest_y = zone_origin.y + round((zone_height - ship_h) / 2) + port_off_y
-	var/turf/dest = locate(dest_x, dest_y, zone_origin.z)
-	if(!dest)
-		return null
-	var/obj/docking_port/stationary/port = new(dest)
+	var/obj/docking_port/stationary/port = new(zone_origin)
 	port.dir = dir
 	port.name = "\improper Uncharted Space"
 	port.shuttle_id = shuttle_id
@@ -682,6 +697,11 @@ SUBSYSTEM_DEF(overmap)
 	port.height = shuttle.height
 	port.dwidth = shuttle.dwidth
 	port.dheight = shuttle.dheight
+	var/turf/dest = overmap_centered_dock_turf(port, zone_origin, zone_width, zone_height)
+	if(!dest)
+		qdel(port)
+		return null
+	port.forceMove(dest)
 	if(!dock_port_fits_reservation(reserve, port) || !shuttle.check_dock(port, TRUE) || !dock_footprint_is_clear(port))
 		qdel(port)
 		return null
@@ -971,10 +991,7 @@ SUBSYSTEM_DEF(overmap)
 		return null
 
 	var/display_name = length(templates) > 1 ? "Debris Field" : (templates[1].name || "Unknown Signal")
-	if(site_suppresses_seeded_landing_zones(loaded + chained))
-		unseeded_site_zs |= site_z
-	else
-		seed_site_landing_zones(site_z, display_name, placed_rects)
+	seed_site_landing_zones(site_z, display_name, placed_rects)
 
 	return list(
 		"z" = site_z,
@@ -1127,21 +1144,6 @@ SUBSYSTEM_DEF(overmap)
 			return FALSE
 	return TRUE
 
-/datum/map_template/ruin
-	/// Set on a ruin that ships its own mapped landing zone and wants to be the only way in.
-	/// A site Z is only left unseeded when every ruin on it asks for that, since the seeded
-	/// zones are Z-wide and one ordinary neighbour would otherwise be left unreachable.
-	var/suppress_seeded_landing_zones = FALSE
-
-/// TRUE when every ruin sharing a site Z brings its own landing zone.
-/datum/controller/subsystem/overmap/proc/site_suppresses_seeded_landing_zones(list/datum/map_template/ruin/templates)
-	if(!length(templates))
-		return FALSE
-	for(var/datum/map_template/ruin/template as anything in templates)
-		if(!template.suppress_seeded_landing_zones)
-			return FALSE
-	return TRUE
-
 /// Seed `overmap_site_lz_count` landing zones on `site_z` clear of ruin rects.
 /datum/controller/subsystem/overmap/proc/seed_site_landing_zones(site_z, site_name, list/placed_rects)
 	var/lz_count = CONFIG_GET(number/overmap_site_lz_count)
@@ -1188,7 +1190,6 @@ SUBSYSTEM_DEF(overmap)
 		zone.zone_name = lz_count > 1 ? "[site_name] LZ [i]" : site_name
 		zone.zone_width = lz_side
 		zone.zone_height = lz_side
-		zone.seeded = TRUE
 
 // --- Cross-faction installation stealth (Phase 6) ---
 
