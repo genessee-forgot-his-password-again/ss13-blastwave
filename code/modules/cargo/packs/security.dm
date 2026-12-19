@@ -285,9 +285,40 @@
 	contains = list(
 		/obj/item/ammo_box/magazine/m38 = 2,
 		/obj/item/ammo_box/magazine/m38/hotshot = 2,
-		/obj/item/ammo_box/magazine/m38/iceblox =2,
+		/obj/item/ammo_box/magazine/m38/iceblox = 2,
 	)
 	crate_name = ".38 magazine crate"
+
+/datum/supply_pack/security/armory/surplusrifle
+	name = "Sakhno M2442 Army Rifle Crate"
+	desc = "Four surplus Sakhno bolt-action rifles chambered in .310 Strilka. Prone to jamming."
+	cost = CARGO_CRATE_VALUE * 4
+	contains = list(
+		/obj/item/gun/ballistic/rifle/boltaction/surplus = 4,
+		/obj/item/storage/toolbox/ammobox/strilka310/surplus = 4,
+	)
+	crate_name = "surplus rifle crate"
+
+/datum/supply_pack/security/armory/boltrifle
+	name = "Sakhno Precision Rifle Crate"
+	desc = "Three refurbished copies of the venerable Sakhno bolt-action rifle chambered in .310 Strilka"
+	order_flags = ORDER_EMAG_ONLY
+	cost = CARGO_CRATE_VALUE * 8
+	contains = list(
+		/obj/item/gun/ballistic/rifle/boltaction = 3,
+		/obj/item/storage/toolbox/ammobox/strilka310 = 3,
+	)
+	crate_name = "bolt-action rifle crate"
+
+/datum/supply_pack/security/armory/strilka
+	name = ".310 Strilka Clip Crate"
+	desc = "Six steel boxes containing standard .310 Strilka clips."
+	order_flags = ORDER_EMAG_ONLY
+	cost = CARGO_CRATE_VALUE * 4
+	contains = list(
+		/obj/item/storage/toolbox/ammobox/strilka310 = 6,
+	)
+	crate_name = "bolt-action rifle crate"
 
 /datum/supply_pack/security/armory/exileimp
 	name = "Exile Implants Crate"
