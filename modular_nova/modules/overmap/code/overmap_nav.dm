@@ -14,7 +14,7 @@
 	// Empty: parent checkLandingTurf skips the TG whitelist. We blacklist
 	// closed turfs in our override so hangar iron / station decks are landable.
 	whitelist_turfs = list()
-	locked_traits = list(ZTRAIT_RESERVED, ZTRAIT_CENTCOM)
+	locked_traits = list(ZTRAIT_RESERVED)
 	/// The mobile docking port this nav is bound to. Set by `link_shuttle()`.
 	var/obj/docking_port/mobile/linked_port
 	/// Cached landing zones valid for the current target. Rebuilt on sync.
