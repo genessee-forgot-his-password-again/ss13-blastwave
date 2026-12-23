@@ -22191,7 +22191,8 @@
 	},
 /obj/machinery/computer/landing_controller/nanotrasen{
 	exit_direction = 8;
-	zone_label = "Interlink Hangar Alpha"
+	zone_label = "Interlink Hangar Alpha";
+	dir = 4
 	},
 /obj/effect/mapping_helpers/landing_zone/link{
 	link_id = "interlink_one"
