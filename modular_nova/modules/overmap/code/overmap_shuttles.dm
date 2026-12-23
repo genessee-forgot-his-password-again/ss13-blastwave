@@ -46,7 +46,7 @@
 	port_id = "overmap_fighter" // parent; skipped (no suffix)
 
 /datum/map_template/shuttle/overmap/fighter/pill
-	prefix = "_maps/shuttles/overmap/fighter/"
+	prefix = "_maps/shuttles/overmap/fighters/"
 	port_id = "isv"
 	suffix = "pill"
 	name = "ISV Pill"
