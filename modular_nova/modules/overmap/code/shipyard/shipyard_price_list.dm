@@ -2,6 +2,6 @@
 // reserve this for rare items that you want to discourage people from hoarding lots of, like emags and stuff
 // all other items are free to store by default
 
-/obj/item/card/emag
-	..()
-	storage_fee = 50
+///obj/item/card/emag
+//	..()
+//	storage_fee = 50
