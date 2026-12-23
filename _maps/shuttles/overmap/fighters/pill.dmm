@@ -1,0 +1,41 @@
+//MAP CONVERTED BY dmm2tgm.py THIS HEADER COMMENT PREVENTS RECONVERSION, DO NOT REMOVE
+"a" = (
+/obj/machinery/power/shuttle_engine/overmap/standard,
+/obj/structure/cable,
+/turf/open/floor/plating,
+/area/shuttle/overmap/fighter)
+"n" = (
+/obj/machinery/door/window/left/directional/east,
+/obj/structure/window/reinforced/survival_pod{
+	dir = 8
+	},
+/obj/structure/window/reinforced/survival_pod,
+/obj/machinery/power/apc/auto_name/directional/south,
+/obj/structure/cable,
+/obj/structure/fans/tiny{
+	pixel_x = 10
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap/fighter)
+"R" = (
+/obj/structure/window/reinforced/survival_pod{
+	dir = 4
+	},
+/obj/structure/window/reinforced/survival_pod{
+	dir = 8
+	},
+/obj/structure/window/reinforced/survival_pod{
+	dir = 1
+	},
+/obj/machinery/computer/helm,
+/obj/machinery/light/small/directional/north{
+	pixel_y = -7
+	},
+/turf/open/floor/plating,
+/area/shuttle/overmap/fighter)
+
+(1,1,1) = {"
+R
+n
+a
+"}

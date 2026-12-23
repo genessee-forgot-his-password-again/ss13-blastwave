@@ -138,7 +138,7 @@ GLOBAL_LIST_EMPTY(ship_listings)
 
 /datum/ship_listing/nt_personal
 	id = "nt_personal"
-	name = "NT Personal"
+	name = "NTSV Stallion"
 	class_name = "Personal transport"
 	manufacturer = "Nanotrasen"
 	description = "The shipyard's workhorse. A compact twin-nacelle transport with a forward bridge, a central crew deck and an aft airlock ring. Cheap to run and forgiving to fly."
@@ -147,7 +147,7 @@ GLOBAL_LIST_EMPTY(ship_listings)
 
 /datum/ship_listing/nt_casevac
 	id = "nt_casevac"
-	name = "NT CASEVAC"
+	name = "NTSV Casevac"
 	class_name = "Casualty evacuation"
 	manufacturer = "Nanotrasen"
 	description = "A fast medical recovery hull that pulls the wounded off a contact and keeps them stable on the way home."
@@ -156,12 +156,21 @@ GLOBAL_LIST_EMPTY(ship_listings)
 
 /datum/ship_listing/ikea_sma
 	id = "ikea_sma"
-	name = "Space Ikea Sma"
+	name = "ISV Ekon"
 	class_name = "Flat-pack runabout"
 	manufacturer = "Space Ikea"
 	description = "Shipped flat, assembled on the pad, and somehow always one bolt short. A single open deck with a three-engine stern and wide observation windows."
 	template_type = /datum/map_template/shuttle/overmap/frigate/ikea_sma
 	fittings = list("Helm console", "Showroom seating")
+
+/datum/ship_listing/pill
+	id = "pill"
+	name = "ISV Pill"
+	class_name = "Jury-rigged fighter"
+	manufacturer = "Unknown"
+	description = "A tiny fighter which pushes the idea of what counts as 'spaceworthy'. Extremely cheap and fragile with absolutely nothing beyond what is necessary to fly."
+	template_type = /datum/map_template/shuttle/overmap/fighter/pill
+	fittings = list("Helm console")
 
 /datum/ship_listing/interdyne_cargo
 	id = "interdyne_cargo"
@@ -215,7 +224,7 @@ GLOBAL_LIST_EMPTY(ship_listings)
 
 /datum/ship_listing/okb_8492_pikhta
 	id = "okb_8492_pikhta"
-	name = "Pikhta-class"
+	name = "ISV Pikhta"
 	class_name = "Engineering vessel"
 	manufacturer = "Byelkov Design Bureau (OKB-8492)"
 	description = "Lightly used. A barebones, large vessel. Three engines, an RTG, and absolute no side visibility. Bring your own equipment, the last owner sold the crane."
