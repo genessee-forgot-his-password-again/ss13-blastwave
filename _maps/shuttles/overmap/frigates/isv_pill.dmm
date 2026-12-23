@@ -4,7 +4,11 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/shuttle/overmap/frigate)
-"g" = (
+"k" = (
+/obj/machinery/overmap/fuel_injector,
+/turf/open/floor/plating,
+/area/shuttle/overmap/frigate)
+"n" = (
 /obj/machinery/door/window/left/directional/east,
 /obj/structure/window/reinforced/survival_pod{
 	dir = 8
@@ -15,19 +19,9 @@
 /obj/docking_port/mobile/overmap/frigate/pill{
 	dir = 4
 	},
-/turf/open/floor/plating,
-/area/shuttle/overmap/frigate)
-"n" = (
-/obj/machinery/power/apc/auto_name/directional/south,
-/obj/structure/window/reinforced/survival_pod,
-/obj/structure/window/reinforced/survival_pod{
-	dir = 8
-	},
-/obj/structure/window/reinforced/survival_pod{
-	dir = 4
-	},
 /obj/structure/cable,
-/obj/machinery/overmap/fuel_injector,
+/obj/machinery/power/apc/auto_name/directional/south,
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden/layer2,
 /turf/open/floor/plating,
 /area/shuttle/overmap/frigate)
 "R" = (
@@ -44,12 +38,13 @@
 /obj/machinery/light/small/directional/north{
 	pixel_y = -7
 	},
+/obj/machinery/atmospherics/pipe/smart/manifold4w/orange/hidden/layer2,
 /turf/open/floor/plating,
 /area/shuttle/overmap/frigate)
 
 (1,1,1) = {"
+k
 R
-g
 n
 a
 "}
