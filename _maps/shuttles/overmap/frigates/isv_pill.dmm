@@ -3,7 +3,7 @@
 /obj/machinery/power/shuttle_engine/overmap/standard,
 /obj/structure/cable,
 /turf/open/floor/plating,
-/area/shuttle/overmap/fighter)
+/area/shuttle/overmap/frigate)
 "n" = (
 /obj/machinery/door/window/left/directional/east,
 /obj/structure/window/reinforced/survival_pod{
@@ -19,7 +19,7 @@
 	dir = 4
 	},
 /turf/open/floor/plating,
-/area/shuttle/overmap/fighter)
+/area/shuttle/overmap/frigate)
 "R" = (
 /obj/structure/window/reinforced/survival_pod{
 	dir = 4
@@ -35,7 +35,7 @@
 	pixel_y = -7
 	},
 /turf/open/floor/plating,
-/area/shuttle/overmap/fighter)
+/area/shuttle/overmap/frigate)
 
 (1,1,1) = {"
 R

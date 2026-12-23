@@ -45,14 +45,6 @@
 /datum/map_template/shuttle/overmap/fighter
 	port_id = "overmap_fighter" // parent; skipped (no suffix)
 
-/datum/map_template/shuttle/overmap/fighter/pill
-	prefix = "_maps/shuttles/overmap/fighters/"
-	port_id = "isv"
-	suffix = "pill"
-	name = "ISV Pill"
-	description = "Makeshift fighter."
-	admin_notes = "Tiny ship for the truly broke explorers."
-
 /datum/map_template/shuttle/overmap/frigate
 	port_id = "overmap_frigate" // parent; skipped (no suffix)
 
@@ -79,6 +71,14 @@
 	name = "ISV Ekon"
 	description = "ISV Ekon"
 	admin_notes = "Space Ikea base ship, seats 3 or 4 -ish"
+
+/datum/map_template/shuttle/overmap/frigate/pill
+	prefix = "_maps/shuttles/overmap/frigates/"
+	port_id = "isv"
+	suffix = "pill"
+	name = "ISV Pill"
+	description = "Makeshift fighter."
+	admin_notes = "Tiny ship for the truly broke explorers."
 
 /datum/map_template/shuttle/overmap/frigate/nt_personal
 	prefix = "_maps/shuttles/overmap/frigates/"
@@ -146,13 +146,6 @@
 	name = "fighter"
 	area_type = /area/shuttle/overmap/fighter
 
-/obj/docking_port/mobile/overmap/fighter/pill
-	name = "ISV Pill"
-	shuttle_id = "pill"
-	preferred_direction = NORTH
-	port_direction = EAST
-	area_type = /area/shuttle/overmap/fighter
-
 /obj/docking_port/mobile/overmap/frigate
 	name = "frigate"
 	area_type = /area/shuttle/overmap/frigate
@@ -176,6 +169,13 @@
 	shuttle_id = "ikea_sma"
 	preferred_direction = WEST
 	port_direction = EAST // match map airlock facing when mapped
+	area_type = /area/shuttle/overmap/frigate
+
+/obj/docking_port/mobile/overmap/frigate/pill
+	name = "ISV Pill"
+	shuttle_id = "pill"
+	preferred_direction = NORTH
+	port_direction = EAST
 	area_type = /area/shuttle/overmap/frigate
 
 /obj/docking_port/mobile/overmap/frigate/nt_personal

@@ -169,8 +169,9 @@ GLOBAL_LIST_EMPTY(ship_listings)
 	class_name = "Jury-rigged fighter"
 	manufacturer = "Unknown"
 	description = "A tiny fighter which pushes the idea of what counts as 'spaceworthy'. Extremely cheap and fragile with absolutely nothing beyond what is necessary to fly."
-	template_type = /datum/map_template/shuttle/overmap/fighter/pill
+	template_type = /datum/map_template/shuttle/overmap/frigate/pill
 	fittings = list("Helm console")
+	hull_price = 500 // override price to be especially cheap since this ship sucks
 
 /datum/ship_listing/interdyne_cargo
 	id = "interdyne_cargo"
