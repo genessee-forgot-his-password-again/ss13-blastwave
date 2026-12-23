@@ -15,6 +15,9 @@
 /obj/structure/fans/tiny{
 	pixel_x = 10
 	},
+/obj/docking_port/mobile/overmap/fighter/pill{
+	dir = 4
+	},
 /turf/open/floor/plating,
 /area/shuttle/overmap/fighter)
 "R" = (

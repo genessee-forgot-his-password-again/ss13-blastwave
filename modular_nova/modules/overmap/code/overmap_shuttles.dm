@@ -42,6 +42,17 @@
 			if(length(port.shuttle_areas))
 				port.calculate_docking_port_information()
 
+/datum/map_template/shuttle/overmap/fighter
+	port_id = "overmap_fighter" // parent; skipped (no suffix)
+
+/datum/map_template/shuttle/overmap/fighter/pill
+	prefix = "_maps/shuttles/overmap/fighter/"
+	port_id = "isv"
+	suffix = "pill"
+	name = "ISV Pill"
+	description = "Makeshift fighter."
+	admin_notes = "Tiny ship for the truly broke explorers."
+
 /datum/map_template/shuttle/overmap/frigate
 	port_id = "overmap_frigate" // parent; skipped (no suffix)
 
@@ -65,15 +76,15 @@
 	prefix = "_maps/shuttles/overmap/frigates/"
 	port_id = "ikea"
 	suffix = "sma"
-	name = "Space Ikea Sma"
-	description = "Space Ikea Base Model"
+	name = "ISV Ekon"
+	description = "ISV Ekon"
 	admin_notes = "Space Ikea base ship, seats 3 or 4 -ish"
 
 /datum/map_template/shuttle/overmap/frigate/nt_personal
 	prefix = "_maps/shuttles/overmap/frigates/"
 	port_id = "nt"
 	suffix = "personal"
-	name = "NT Personal"
+	name = "NTSV Stallion"
 	description = "Nanotrasen personal transport frigate."
 	admin_notes = "Whiteship-style personal ship, comes with the Shipyard Fabricator crate."
 
@@ -81,7 +92,7 @@
 	prefix = "_maps/shuttles/overmap/frigates/"
 	port_id = "nt"
 	suffix = "casevac"
-	name = "NT CASEVAC"
+	name = "NTSV Casevac"
 	description = "Nanotrasen casualty evacuation frigate."
 	admin_notes = "Medical recovery ship."
 
@@ -113,7 +124,7 @@
 	prefix = "_maps/shuttles/overmap/frigates/"
 	port_id = "okb_8492"
 	suffix = "pikhta"
-	name = "OKB-8492 Pikhta-class"
+	name = "ISV Pikhta"
 	description = "Surplus Soviet Navy engineering ship."
 	admin_notes = "Soviet Navy engineering ship. Fragile and basic, but can be refit to fit many people."
 
@@ -130,6 +141,17 @@
 
 /obj/docking_port/mobile/overmap
 	name = "overmap vessel"
+
+/obj/docking_port/mobile/overmap/fighter
+	name = "fighter"
+	area_type = /area/shuttle/overmap/fighter
+
+/obj/docking_port/mobile/overmap/fighter/pill
+	name = "ISV Pill"
+	shuttle_id = "pill"
+	preferred_direction = NORTH
+	port_direction = EAST
+	area_type = /area/shuttle/overmap/fighter
 
 /obj/docking_port/mobile/overmap/frigate
 	name = "frigate"
@@ -150,21 +172,21 @@
 	area_type = /area/shuttle/overmap/frigate
 
 /obj/docking_port/mobile/overmap/frigate/ikea_sma
-	name = "Space Ikea Sma"
+	name = "ISV Ekon"
 	shuttle_id = "ikea_sma"
 	preferred_direction = WEST
 	port_direction = EAST // match map airlock facing when mapped
 	area_type = /area/shuttle/overmap/frigate
 
 /obj/docking_port/mobile/overmap/frigate/nt_personal
-	name = "NT Personal"
+	name = "NTSV Stallion"
 	shuttle_id = "nt_personal"
 	preferred_direction = SOUTH // match current map port; update if airlock facing changes
 	port_direction = SOUTH
 	area_type = /area/shuttle/overmap/frigate
 
 /obj/docking_port/mobile/overmap/frigate/nt_casevac
-	name = "NT CASEVAC"
+	name = "NTSV Casevac"
 	shuttle_id = "nt_casevac"
 	preferred_direction = NORTH
 	port_direction = WEST
@@ -192,7 +214,7 @@
 	area_type = /area/shuttle/overmap/frigate/blackmarket_burst
 
 /obj/docking_port/mobile/overmap/frigate/okb_8492_pikhta
-	name = "Pikhta-class"
+	name = "ISV Pikhta"
 	shuttle_id = "okb_8492_pikhta"
 	preferred_direction = WEST
 	port_direction = EAST
