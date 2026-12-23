@@ -4,23 +4,7 @@
 /obj/structure/cable,
 /turf/open/floor/plating,
 /area/shuttle/overmap/frigate)
-"n" = (
-/obj/machinery/door/window/left/directional/east,
-/obj/structure/window/reinforced/survival_pod{
-	dir = 8
-	},
-/obj/structure/window/reinforced/survival_pod,
-/obj/machinery/power/apc/auto_name/directional/south,
-/obj/structure/cable,
-/obj/structure/fans/tiny{
-	pixel_x = 10
-	},
-/obj/docking_port/mobile/overmap/frigate/pill{
-	dir = 4
-	},
-/turf/open/floor/plating,
-/area/shuttle/overmap/frigate)
-"R" = (
+"f" = (
 /obj/structure/window/reinforced/survival_pod{
 	dir = 4
 	},
@@ -35,9 +19,37 @@
 	pixel_y = -7
 	},
 /turf/open/floor/plating,
+/area/space)
+"n" = (
+/obj/machinery/power/apc/auto_name/directional/south,
+/obj/structure/window/reinforced/survival_pod,
+/obj/structure/window/reinforced/survival_pod{
+	dir = 8
+	},
+/obj/structure/window/reinforced/survival_pod{
+	dir = 4
+	},
+/obj/structure/cable,
+/obj/machinery/overmap/fuel_injector,
+/turf/open/floor/plating,
+/area/shuttle/overmap/frigate)
+"R" = (
+/obj/machinery/door/window/left/directional/east,
+/obj/structure/window/reinforced/survival_pod{
+	dir = 8
+	},
+/obj/structure/cable,
+/obj/structure/fans/tiny{
+	pixel_x = 10
+	},
+/obj/docking_port/mobile/overmap/frigate/pill{
+	dir = 4
+	},
+/turf/open/floor/plating,
 /area/shuttle/overmap/frigate)
 
 (1,1,1) = {"
+f
 R
 n
 a
