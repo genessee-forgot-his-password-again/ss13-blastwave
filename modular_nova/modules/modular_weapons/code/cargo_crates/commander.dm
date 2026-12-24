@@ -1,4 +1,4 @@
-/datum/supply_pack/security/armory/commander
+/datum/supply_pack/goody/commander
 	name = "NT Commander Pistol"
 	desc = "A classic M1911-style sidearm chambered in 9mm. Comes with three magazines in a carrying case."
 	cost = CARGO_CRATE_VALUE * 3

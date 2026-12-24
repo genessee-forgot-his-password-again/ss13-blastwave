@@ -314,3 +314,10 @@
 	cost = CARGO_CRATE_VALUE * 2
 	contains = list(/obj/item/storage/box/mousetraps = 3)
 	crate_name = "mousetraps crate"
+
+/datum/supply_pack/service/modsuit
+	name = "Civilian MOD Control Unit"
+	desc = "A MODsuit which isn't spaceproof and offers minimal protection, but doesn't slow down the wearer at all. Authorized for civilian use."
+	cost = CARGO_CRATE_VALUE * 6
+	contains = list(/obj/item/mod/control/pre_equipped/civilian)
+	crate_name = "civilian modsuit crate"

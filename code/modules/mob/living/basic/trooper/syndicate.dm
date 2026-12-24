@@ -10,7 +10,7 @@
 	name = "Syndicate Commando"
 	maxHealth = 170
 	health = 170
-	corpse = /obj/effect/gibspawner/human
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatecommando
 	unsuitable_atmos_damage = 0
 	minimum_survivable_temperature = 0
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatecommando
@@ -24,18 +24,22 @@
 	name = "Syndicate Stormtrooper"
 	maxHealth = 250
 	health = 250
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
 
 /mob/living/basic/trooper/syndicate/melee //dude with a knife and no shields
 	melee_damage_lower = 15
 	melee_damage_upper = 15
-	corpse = /obj/effect/gibspawner/human
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatesoldier
 	attack_verb_continuous = "slashes"
 	attack_verb_simple = "slash"
 	attack_sound = 'sound/items/weapons/bladeslice.ogg'
 	attack_vis_effect = ATTACK_EFFECT_SLASH
 	r_hand = /obj/item/knife/combat/survival
 	var/projectile_deflect_chance = 0
+	loot = list(
+		/obj/item/knife/combat,
+	)
 
 /mob/living/basic/trooper/syndicate/melee/projectile_hit(obj/projectile/hitting_projectile, def_zone, piercing_hit, blocked)
 	if(prob(projectile_deflect_chance))
@@ -50,6 +54,7 @@
 	unsuitable_atmos_damage = 0
 	minimum_survivable_temperature = 0
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatecommando
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatecommando
 
 /mob/living/basic/trooper/syndicate/melee/space/Initialize(mapload)
 	. = ..()
@@ -61,6 +66,7 @@
 	maxHealth = 250
 	health = 250
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
 
 /mob/living/basic/trooper/syndicate/melee/sword
 	melee_damage_lower = 30
@@ -75,6 +81,10 @@
 	light_color = COLOR_SOFT_RED
 	r_hand = /obj/item/melee/energy/sword/saber/red
 	l_hand = /obj/item/shield/energy
+	loot = list(
+		/obj/item/melee/energy/sword,
+		/obj/item/shield/energy,
+	)
 
 /mob/living/basic/trooper/syndicate/melee/sword/space
 	name = "Syndicate Commando"
@@ -84,6 +94,7 @@
 	minimum_survivable_temperature = 0
 	projectile_deflect_chance = 50
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatecommando
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatecommando
 
 /mob/living/basic/trooper/syndicate/melee/sword/space/Initialize(mapload)
 	. = ..()
@@ -95,11 +106,12 @@
 	health = 250
 	projectile_deflect_chance = 50
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
 
 ///////////////Guns////////////
 
 /mob/living/basic/trooper/syndicate/ranged
-	corpse = /obj/effect/gibspawner/human
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatesoldier
 	ai_controller = /datum/ai_controller/basic_controller/trooper/ranged
 	r_hand = /obj/item/gun/ballistic/automatic/pistol
 	/// Type of bullet we use
@@ -110,6 +122,11 @@
 	var/burst_shots
 	/// Time between taking shots
 	var/ranged_cooldown = 1 SECONDS
+	loot = list(
+		/obj/item/gun/ballistic/automatic/pistol,
+		/obj/item/ammo_box/magazine/m10mm,
+		/obj/item/ammo_box/magazine/m10mm,
+	)
 
 /mob/living/basic/trooper/syndicate/ranged/Initialize(mapload)
 	. = ..()
@@ -125,7 +142,11 @@
 
 /mob/living/basic/trooper/syndicate/ranged/infiltrator //shuttle loan event
 	projectilesound = 'sound/items/weapons/gun/smg/shot_suppressed.ogg'
-	corpse = /obj/effect/mob_spawn/corpse/human/syndicatesoldier
+	loot = list(
+		/obj/item/gun/ballistic/automatic/pistol/clandestine/unrestricted,
+		/obj/item/ammo_box/magazine/m10mm/hp,
+		/obj/item/ammo_box/magazine/m10mm/hp,
+	)
 
 /mob/living/basic/trooper/syndicate/ranged/space
 	name = "Syndicate Commando"
@@ -134,6 +155,7 @@
 	unsuitable_atmos_damage = 0
 	minimum_survivable_temperature = 0
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatecommando
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatecommando
 
 /mob/living/basic/trooper/syndicate/ranged/space/Initialize(mapload)
 	. = ..()
@@ -145,6 +167,7 @@
 	maxHealth = 250
 	health = 250
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
 
 /mob/living/basic/trooper/syndicate/ranged/smg
 	casingtype = /obj/item/ammo_casing/c45
@@ -153,13 +176,24 @@
 	burst_shots = 3
 	ranged_cooldown = 3 SECONDS
 	r_hand = /obj/item/gun/ballistic/automatic/c20r
+	loot = list(
+		/obj/item/gun/ballistic/automatic/c20r/unrestricted,
+		/obj/item/ammo_box/magazine/smgm45,
+		/obj/item/ammo_box/magazine/smgm45,
+	)
 
 ///Spawns from an emagged orion trail machine set to kill the player.
 /mob/living/basic/trooper/syndicate/ranged/smg/orion
 	name = "spaceport security"
-	desc = "Premier corporate security forces for all spaceports found along the Orion Trail."
+	desc = "Premier corporate security forces for all spaceports found along the Orion Trail. Closer inspection reveals it to be some sort of hardlight construct -- though still very capable of harming you."
 	faction = list(FACTION_ORION)
 	corpse = null
+	loot = list(
+		/obj/item/gun/ballistic/automatic/c20r/toy/unrestricted/riot,
+		/obj/item/ammo_box/magazine/toy/smgm45/riot,
+		/obj/item/ammo_box/magazine/toy/smgm45/riot,
+	)
+	death_message = "loses cohesion and disappears in hardlight smoke, leaving a pristine weapon behind!"
 
 /mob/living/basic/trooper/syndicate/ranged/smg/pilot //caravan ambush ruin
 	name = "Syndicate Salvage Pilot"
@@ -173,6 +207,7 @@
 	unsuitable_atmos_damage = 0
 	minimum_survivable_temperature = 0
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatecommando
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatecommando
 
 /mob/living/basic/trooper/syndicate/ranged/smg/space/Initialize(mapload)
 	. = ..()
@@ -184,6 +219,7 @@
 	maxHealth = 250
 	health = 250
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
 
 /mob/living/basic/trooper/syndicate/ranged/shotgun
 	casingtype = /obj/item/ammo_casing/shotgun/buckshot //buckshot (up to 72.5 brute) fired in a two-round burst
@@ -191,6 +227,11 @@
 	ranged_cooldown = 3 SECONDS
 	burst_shots = 2
 	r_hand = /obj/item/gun/ballistic/shotgun/bulldog
+	loot = list(
+		/obj/item/gun/ballistic/shotgun/bulldog,
+		/obj/item/ammo_box/magazine/m12g,
+		/obj/item/ammo_box/magazine/m12g,
+	)
 
 /mob/living/basic/trooper/syndicate/ranged/shotgun/space
 	name = "Syndicate Commando"
@@ -199,6 +240,7 @@
 	unsuitable_atmos_damage = 0
 	minimum_survivable_temperature = 0
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatecommando
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatecommando
 
 /mob/living/basic/trooper/syndicate/ranged/shotgun/space/Initialize(mapload)
 	. = ..()
@@ -210,6 +252,7 @@
 	maxHealth = 250
 	health = 250
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
+	corpse = /obj/effect/mob_spawn/corpse/human/syndicatestormtrooper
 
 ///////////////Misc////////////
 

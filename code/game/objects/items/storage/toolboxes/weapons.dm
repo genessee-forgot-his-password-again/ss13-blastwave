@@ -251,6 +251,24 @@
 	weapon_to_spawn = /obj/effect/spawner/random/sakhno
 	extra_to_spawn = /obj/effect/spawner/random/sakhno/ammo
 
+/obj/item/storage/toolbox/guncase/soviet/boltrifle
+	name = "sakhno precision rifle case"
+	weapon_to_spawn = /obj/item/gun/ballistic/rifle/boltaction
+
+/obj/item/storage/toolbox/guncase/soviet/boltrifle/PopulateContents()
+	new weapon_to_spawn (src)
+	for(var/i in 1 to 6)
+		new /obj/item/ammo_box/speedloader/strilka310 (src)
+
+/obj/item/storage/toolbox/guncase/soviet/boltrifle
+	name = "sakhno m2442 army rifle case"
+	weapon_to_spawn = /obj/item/gun/ballistic/rifle/boltaction/surplus
+
+/obj/item/storage/toolbox/guncase/soviet/boltrifle/PopulateContents()
+	new weapon_to_spawn (src)
+	for(var/i in 1 to 6)
+		new /obj/item/ammo_box/speedloader/strilka310/surplus (src)
+
 /obj/item/storage/toolbox/guncase/monkeycase
 	name = "monkey gun case"
 	desc = "Everything a monkey needs to truly go ape-shit. There's a paw-shaped hand scanner lock on the front of the case."

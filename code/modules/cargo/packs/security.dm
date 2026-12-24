@@ -439,3 +439,40 @@
 	access_view = ACCESS_SECURITY
 	contains = list(/obj/item/blood_worm_tester = 4)
 	crate_name = "hemoparasite testing crate"
+
+/datum/supply_pack/security/commander
+	name = "Commander Pistol Crate"
+	desc = "Three M1911-style pistols favored by NT troops for use in the field. Comes with three magazines per pistol. Chambered in 9mm."
+	cost = CARGO_CRATE_VALUE * 6
+	contains = list(
+		/obj/item/storage/toolbox/guncase/nova/ntspecial/pistol/commander = 3,
+	)
+	crate_name = "commander crate"
+
+/datum/supply_pack/security/9mm_mags
+	name = "Commander Magazine Crate"
+	desc = "Ten 9mm magazines for use in the Commander pistol."
+	cost = CARGO_CRATE_VALUE * 4
+	contains = list(
+		/obj/item/ammo_box/magazine/co9mm = 10,
+	)
+	crate_name = "commander magazine crate"
+
+/datum/supply_pack/security/38revolver
+	name = ".38 Revolver Crate"
+	desc = "Two snubnosed revolvers not dissimilar to the ones issued to NanoTrasen detectives. Chambered in .38 Special."
+	cost = CARGO_CRATE_VALUE * 8
+	contains = list(
+		/obj/item/gun/ballistic/revolver/c38 = 2,
+		/obj/item/ammo_box/speedloader/c38 = 8,
+	)
+	crate_name = "revolver crate"
+
+/datum/supply_pack/security/38speedloaders
+	name = ".38 Speedloader Crate"
+	desc = "Twelve .38 speedloaders for use in the .38 revolver."
+	cost = CARGO_CRATE_VALUE * 4
+	contains = list(
+		/obj/item/ammo_box/speedloader/c38 = 12,
+	)
+	crate_name = "revolver speedloader crate"
