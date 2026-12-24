@@ -449,7 +449,7 @@
 	)
 	crate_name = "commander crate"
 
-/datum/supply_pack/security/9mm_mags
+/datum/supply_pack/security/commandermags
 	name = "Commander Magazine Crate"
 	desc = "Ten 9mm magazines for use in the Commander pistol."
 	cost = CARGO_CRATE_VALUE * 4
@@ -458,7 +458,7 @@
 	)
 	crate_name = "commander magazine crate"
 
-/datum/supply_pack/security/38revolver
+/datum/supply_pack/security/detrevolver
 	name = ".38 Revolver Crate"
 	desc = "Two snubnosed revolvers not dissimilar to the ones issued to NanoTrasen detectives. Chambered in .38 Special."
 	cost = CARGO_CRATE_VALUE * 8
@@ -468,7 +468,7 @@
 	)
 	crate_name = "revolver crate"
 
-/datum/supply_pack/security/38speedloaders
+/datum/supply_pack/security/detspeedloaders
 	name = ".38 Speedloader Crate"
 	desc = "Twelve .38 speedloaders for use in the .38 revolver."
 	cost = CARGO_CRATE_VALUE * 4
