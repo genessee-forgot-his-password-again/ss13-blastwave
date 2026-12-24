@@ -260,7 +260,7 @@
 	for(var/i in 1 to 6)
 		new /obj/item/ammo_box/speedloader/strilka310 (src)
 
-/obj/item/storage/toolbox/guncase/soviet/boltrifle
+/obj/item/storage/toolbox/guncase/soviet/surplusrifle
 	name = "sakhno m2442 army rifle case"
 	weapon_to_spawn = /obj/item/gun/ballistic/rifle/boltaction/surplus
 
