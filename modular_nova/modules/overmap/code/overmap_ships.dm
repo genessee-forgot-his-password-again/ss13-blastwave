@@ -311,8 +311,9 @@
 	else
 		icon_state = base_icon_state
 		transform = matrix()
-	if(integrity < initial(integrity) / 4)
-		icon_state = "[icon_state]_damaged"
+// nobody ever made damaged icons lol
+//	if(integrity < initial(integrity) / 4)
+//		icon_state = "[icon_state]_damaged"
 	return ..()
 
 /obj/structure/overmap/ship/update_overlays()
