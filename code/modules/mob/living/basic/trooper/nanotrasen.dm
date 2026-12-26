@@ -26,6 +26,11 @@
 	var/burst_shots
 	/// Time between taking shots
 	var/ranged_cooldown = 1 SECONDS
+	loot = list(
+		/obj/item/gun/ballistic/automatic/pistol/commander,
+		/obj/item/ammo_box/magazine/co9mm,
+		/obj/item/ammo_box/magazine/co9mm,
+	)
 
 /mob/living/basic/trooper/nanotrasen/ranged/Initialize(mapload)
 	. = ..()
@@ -46,6 +51,11 @@
 	r_hand = /obj/item/gun/ballistic/automatic/wt550
 	burst_shots = 3
 	ranged_cooldown = 3 SECONDS
+	loot = list(
+		/obj/item/gun/ballistic/automatic/wt550,
+		/obj/item/ammo_box/magazine/wt550m9,
+		/obj/item/ammo_box/magazine/wt550m9,
+	)
 
 /mob/living/basic/trooper/nanotrasen/ranged/assault
 	name = "Nanotrasen Assault Officer"
@@ -58,6 +68,11 @@
 	r_hand = /obj/item/gun/ballistic/automatic/ar
 	corpse = /obj/effect/mob_spawn/corpse/human/nanotrasenassaultsoldier
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/nanotrasenassaultsoldier
+	loot = list(
+		/obj/item/gun/ballistic/automatic/battle_rifle,
+		/obj/item/ammo_box/magazine/m38,
+		/obj/item/ammo_box/magazine/m38,
+	)
 
 /mob/living/basic/trooper/nanotrasen/ranged/elite
 	name = "Nanotrasen Elite Assault Officer"
@@ -71,9 +86,12 @@
 	projectilesound = 'sound/items/weapons/laser.ogg'
 	ranged_cooldown = 5 SECONDS
 	faction = list(ROLE_DEATHSQUAD)
-	corpse = /obj/effect/gibspawner/human
+	corpse = /obj/effect/mob_spawn/corpse/human/nanotrasenelitesoldier
 	mob_spawner = /obj/effect/mob_spawn/corpse/human/nanotrasenelitesoldier
 	r_hand = /obj/item/gun/energy/pulse/carbine/lethal
+	loot = list(
+		/obj/item/gun/energy/laser/assault,
+	)
 
 /// A more peaceful variant that will only attack when attacked, or when another Nanotrasen officer calls for help.
 /mob/living/basic/trooper/nanotrasen/peaceful
